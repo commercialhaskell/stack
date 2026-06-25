@@ -4,6 +4,9 @@
 
 Release notes:
 
+* After an upgrade from an earlier version of Stack, on first use only,
+  Stack UNRELEASED may warn that it had trouble loading the CompilerPaths cache.
+
 **Changes since v4.1.1:**
 
 Major changes:
@@ -17,6 +20,9 @@ Behavior changes:
   builds will be rebuilt.
 * With Nix integration, Stack now uses `stdenv.hostPlatform.isLinux` and no
   longer warns that `stdenv.isLinux` is deprecated.
+* On non-Windows operating systems, the Flag `--[no-]semaphore` to Stack's
+  `build` command has no effect if `ghc --info` does not report a semaphore
+  version. This is a limitation of the `semaphore-compat-2.0.0` package.
 
 Other enhancements:
 
@@ -35,6 +41,8 @@ Other enhancements:
   `ignore-bounds` and `ignore-bounds-in` non-project specific configuration
   options as synonyms for `allow-newer` and `allow-newer-deps` (respectively).
   The latter are deprecated.
+* Flag `--[no-]semaphore` to Stack's `build` command is no longer classified as
+  experimental in documentation.
 
 Bug fixes:
 
