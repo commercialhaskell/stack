@@ -2,7 +2,7 @@
 
 set -exu
 
-stack_bin=$("$STACK_EXE" path --snapshot ghc-9.10.3 --compiler-bin)
+stack_bin=$("$STACK_EXE" path --snapshot ghc-9.12.5 --compiler-bin)
 
 export STACK_ROOT=$(pwd)/fake-root
 
@@ -11,5 +11,5 @@ mkdir -p "${STACK_ROOT}"/hooks
 echo "echo '${stack_bin}/ghc'" > "${STACK_ROOT}"/hooks/ghc-install.sh
 chmod +x "${STACK_ROOT}"/hooks/ghc-install.sh
 
-"$STACK_EXE" --no-install-ghc --snapshot ghc-9.10.3 ghc -- --info
-"$STACK_EXE" --no-install-ghc --snapshot ghc-9.10.3 runghc Test.hs
+"$STACK_EXE" --no-install-ghc --snapshot ghc-9.12.5 ghc -- --info
+"$STACK_EXE" --no-install-ghc --snapshot ghc-9.12.5 runghc Test.hs

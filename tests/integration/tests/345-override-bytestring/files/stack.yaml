@@ -1,5 +1,5 @@
-snapshot: ghc-9.10.3
+snapshot: ghc-9.12.5
 
 extra-deps:
-# GHC 9.10.3 comes with bytestring-0.12.2.0
+# GHC 9.12.5 comes with bytestring-0.12.2.0
 - bytestring-0.12.1.0

@@ -1,6 +1,6 @@
 name: backpack-stale-cinst-snapshot
 
-snapshot: ghc-9.10.3
+snapshot: ghc-9.12.5
 
 packages:
 - archive: snapshots/str-sig-0.0.0.tar.gz

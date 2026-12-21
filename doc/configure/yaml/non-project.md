@@ -293,13 +293,13 @@ Command line equivalent (takes precedence): `--compiler` option
 
 Overrides the version of the compiler (and, implicitly, its boot packages) in
 the snapshot. Note that the `compiler-check` flag also applies to the version
-numbers. This uses the same syntax as compiler snapshots like `ghc-9.10.3`. This
+numbers. This uses the same syntax as compiler snapshots like `ghc-9.12.5`. This
 can be used to override the compiler (and, implicitly, its boot packages) for a
 Stackage snapshot, like this:
 
 ~~~yaml
-snapshot: lts-24.65
-compiler: ghc-9.10.2
+snapshot: lts-25.1
+compiler: ghc-9.12.4
 compiler-check: match-exact
 ~~~
 

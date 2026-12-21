@@ -12,7 +12,7 @@ main = unless isWindows $ do
   stackCheckStdout ["ls", "dependencies", "tree"] $ \stdOut -> do
     let expected = unlines [ "Packages"
                            , "├─┬ myPackageA 0.0.0"
-                           , "│ ├─┬ base 4.20.2.0"
+                           , "│ ├─┬ base 4.21.3.0"
                            ]
     unless (expected `isPrefixOf` stdOut) $
       error $ unlines [ "Expected:", expected, "Actual:", stdOut ]
@@ -20,12 +20,12 @@ main = unless isWindows $ do
   stackCheckStdout ["ls", "dependencies", "tree", "--depth=1"] $ \stdOut -> do
     let expected = unlines [ "Packages"
                            , "├─┬ myPackageA 0.0.0"
-                           , "│ ├── base 4.20.2.0"
+                           , "│ ├── base 4.21.3.0"
                            , "│ ├── filelock 0.1.1.2"
-                           , "│ ├── mtl 2.3.1"
+                           , "│ ├── mtl 2.3.2"
                            , "│ └── myPackageB 0.0.0"
                            , "└─┬ myPackageB 0.0.0"
-                           , "  └── base 4.20.2.0"
+                           , "  └── base 4.21.3.0"
                            ]
     when (stdOut /= expected) $
       error $ unlines [ "Expected:", expected, "Actual:", stdOut ]
@@ -33,16 +33,16 @@ main = unless isWindows $ do
   stackCheckStdout ["ls", "dependencies", "tree", "myPackageB"] $ \stdOut -> do
     let expected = unlines [ "Packages"
                            , "└─┬ myPackageB 0.0.0"
-                           , "  └─┬ base 4.20.2.0"
-                           , "    ├─┬ ghc-internal 9.1003.0"
+                           , "  └─┬ base 4.21.3.0"
+                           , "    ├─┬ ghc-internal 9.1205.0"
                            , "    │ ├─┬ ghc-bignum 1.3"
-                           , "    │ │ └─┬ ghc-prim 0.12.0"
-                           , "    │ │   └── rts 1.0.2"
-                           , "    │ ├─┬ ghc-prim 0.12.0"
-                           , "    │ │ └── rts 1.0.2"
-                           , "    │ └── rts 1.0.2"
-                           , "    └─┬ ghc-prim 0.12.0"
-                           , "      └── rts 1.0.2"
+                           , "    │ │ └─┬ ghc-prim 0.13.0"
+                           , "    │ │   └── rts 1.0.3"
+                           , "    │ ├─┬ ghc-prim 0.13.0"
+                           , "    │ │ └── rts 1.0.3"
+                           , "    │ └── rts 1.0.3"
+                           , "    └─┬ ghc-prim 0.13.0"
+                           , "      └── rts 1.0.3"
                            ]
     when (stdOut /= expected) $
       error $ unlines [ "Expected:", expected, "Actual:", stdOut ]

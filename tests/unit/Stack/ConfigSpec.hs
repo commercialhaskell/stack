@@ -53,12 +53,12 @@ import           Test.Hspec
 
 sampleConfig :: String
 sampleConfig =
-  "snapshot: lts-24.65\n" ++
+  "snapshot: lts-25.1\n" ++
   "packages: ['.']\n"
 
 buildOptsConfig :: String
 buildOptsConfig =
-  "snapshot: lts-24.65\n" ++
+  "snapshot: lts-25.1\n" ++
   "packages: ['.']\n" ++
   "build:\n" ++
   "  semaphore: true\n" ++
@@ -107,7 +107,7 @@ buildOptsConfig =
 
 buildOptsHaddockForHackageConfig :: String
 buildOptsHaddockForHackageConfig =
-  "snapshot: lts-24.65\n" ++
+  "snapshot: lts-25.1\n" ++
   "packages: ['.']\n" ++
   "build:\n" ++
   "  haddock: true\n" ++
@@ -123,24 +123,24 @@ buildOptsHaddockForHackageConfig =
 
 hpackConfig :: String
 hpackConfig =
-  "snapshot: lts-24.65\n" ++
+  "snapshot: lts-25.1\n" ++
   "with-hpack: /usr/local/bin/hpack\n" ++
   "packages: ['.']\n"
 
 resolverConfig :: String
 resolverConfig =
-  "resolver: lts-24.65\n" ++
+  "resolver: lts-25.1\n" ++
   "packages: ['.']\n"
 
 snapshotConfig :: String
 snapshotConfig =
-  "snapshot: lts-24.65\n" ++
+  "snapshot: lts-25.1\n" ++
   "packages: ['.']\n"
 
 resolverSnapshotConfig :: String
 resolverSnapshotConfig =
-  "resolver: lts-24.65\n" ++
-  "snapshot: lts-24.65\n" ++
+  "resolver: lts-25.1\n" ++
+  "snapshot: lts-25.1\n" ++
   "packages: ['.']\n"
 
 stackDotYaml :: Path Rel File
@@ -190,11 +190,11 @@ spec = beforeAll setup $ do
 
     it "parses snapshot using 'resolver'" $ inTempDir $ do
       loadProject resolverConfig $ \project ->
-        project.snapshot `shouldBe` RSLSynonym (LTS 24 65)
+        project.snapshot `shouldBe` RSLSynonym (LTS 25 1)
 
     it "parses snapshot using 'snapshot'" $ inTempDir $ do
       loadProject snapshotConfig $ \project ->
-        project.snapshot `shouldBe` RSLSynonym (LTS 24 65)
+        project.snapshot `shouldBe` RSLSynonym (LTS 25 1)
 
     it "throws if both 'resolver' and 'snapshot' are present" $ inTempDir $ do
       loadProject resolverSnapshotConfig (const (pure ()))
@@ -320,7 +320,7 @@ spec = beforeAll setup $ do
             packageYaml =
               childRel </> either impureThrow id (parseRelFile "package.yaml")
         createDirectoryIfMissing True $ toFilePath $ parent yamlAbs
-        writeFile (toFilePath yamlAbs) "snapshot: ghc-9.10.3"
+        writeFile (toFilePath yamlAbs) "snapshot: ghc-9.12.5"
         writeFile (toFilePath packageYaml) "name: foo"
         withEnvVar "STACK_YAML" (toFilePath yamlRel) $
           loadConfig' $ \config -> liftIO $ do

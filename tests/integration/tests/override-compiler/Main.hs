@@ -6,5 +6,5 @@ import           StackTest
 main :: IO ()
 main = stackCheckStdout ["exec", "--", "ghc", "--numeric-version"] $ \ver ->
   -- get rid of the newline character
-  unless (concat (lines ver) == "9.10.3") $
+  unless (concat (lines ver) == "9.12.5") $
     error $ "Invalid version: " ++ show ver

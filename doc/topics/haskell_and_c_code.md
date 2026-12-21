@@ -83,7 +83,7 @@ executables:
 
 The project's `stack.yaml` file only needs to identify a snapshot:
 ~~~yaml
-snapshot: lts-24.65 # GHC 9.10.3
+snapshot: lts-25.1 # GHC 9.12.5
 ~~~
 
 This example project can be built with Stack in the normal way (`stack build`),
@@ -221,7 +221,7 @@ The `include-dirs` key will cause the specified directory (again,
 
 The project's `stack.yaml` file only needs to identify a snapshot:
 ~~~yaml
-snapshot: lts-24.65 # GHC 9.10.3
+snapshot: lts-25.1 # GHC 9.12.5
 ~~~
 
 This example project can be built with Stack in the normal way (`stack build`),

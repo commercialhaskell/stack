@@ -1,9 +1,9 @@
 {
-  "name": "GHC 9.10.3 (default)",
+  "name": "GHC 9.12.5 (default)",
   "build": {
     "dockerfile": "GHC.Dockerfile",
     "args": {
-      "GHC_VERSION": "9.10.3",
+      "GHC_VERSION": "9.12.5",
       // "SUBTAG": "int-native",
       "HLS_VERSION": "2.15.0.0",
       "USE_ZSH_FOR_ROOT": "unset-to-use-ash",

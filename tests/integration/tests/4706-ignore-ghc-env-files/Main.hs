@@ -10,7 +10,7 @@ import           System.Info (arch, os)
 
 main :: IO ()
 main = do
-  let ghcVer = "9.10.3"
+  let ghcVer = "9.12.5"
       fp = concat
         [ ".ghc.environment."
         , arch

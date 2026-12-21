@@ -690,8 +690,8 @@ for each file.
 ### Stan tool - `stan.yml`
 
 [Stan](https://hackage.haskell.org/package/stan) is a Haskell static analysis
-tool. As of `stan-0.1.0.1`, it supports GHC >= 9.6.3 and Stack is built with
-GHC 9.10.3. The tool is configured by the contents of the `.stan.toml` file.
+tool. As of `stan-0.2.1.0`, it supports GHC >= 9.6.3 and Stack is built with
+GHC 9.12.5. The tool is configured by the contents of the `.stan.toml` file.
 
 This workflow will run if:
 

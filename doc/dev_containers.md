@@ -64,7 +64,7 @@ project-level configuration files under the
 ~~~yaml
 docker:
   enable: false
-  repo: quay.io/benz0li/ghc-musl:9.10.3
+  repo: quay.io/benz0li/ghc-musl:9.12.5
 ~~~
 
 These Docker images are multi‑architecture (`linux/amd64`, `linux/arm64/v8`)

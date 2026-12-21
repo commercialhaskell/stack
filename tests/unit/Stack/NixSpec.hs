@@ -111,6 +111,6 @@ spec = beforeAll setup $ do
           config.nix.enable `shouldBe` trueOnNonWindows
       it "sees that the only package asked for is glpk and asks for the correct GHC derivation" $ loadConfig' mempty $ \config -> do
         config.nix.packages `shouldBe` ["glpk"]
-        v <- parseVersionThrowing "9.10.3"
+        v <- parseVersionThrowing "9.12.5"
         ghc <- either throwIO pure $ nixCompiler (WCGhc v)
-        ghc `shouldBe` "haskell.compiler.ghc9103"
+        ghc `shouldBe` "haskell.compiler.ghc9125"

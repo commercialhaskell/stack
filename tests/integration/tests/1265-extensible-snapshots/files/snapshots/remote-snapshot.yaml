@@ -1,4 +1,4 @@
 name: remote-snapshot
-snapshot: ghc-9.10.3
+snapshot: ghc-9.12.5
 packages:
 - archive: https://hackage.haskell.org/package/acme-missiles-0.3/acme-missiles-0.3.tar.gz

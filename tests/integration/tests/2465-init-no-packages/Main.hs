@@ -8,6 +8,6 @@ import           System.Directory ( doesFileExist )
 
 main :: IO ()
 main = do
-  stack ["--snapshot", "ghc-9.10.3", "init"]
+  stack ["--snapshot", "ghc-9.12.5", "init"]
   exists <- doesFileExist "stack.yaml"
   unless exists $ error "stack.yaml not created!"

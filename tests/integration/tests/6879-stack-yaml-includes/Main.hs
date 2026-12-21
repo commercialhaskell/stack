@@ -39,12 +39,12 @@ main = do
   -- Check that 'config set' succeeds when the key already exists in a
   -- stack.yaml file that uses !include directives
   stackCheckStderr
-    ["--stack-yaml", "stack-including-flags.yaml", "config", "set", "snapshot", "ghc-9.10.3"]
+    ["--stack-yaml", "stack-including-flags.yaml", "config", "set", "snapshot", "ghc-9.12.5"]
     (expectMessage "already")
   -- Check that 'config set' succeeds when the key already exists in a
   -- stack.yaml file that uses !include directives (with newline variant)
   stackCheckStderr
-    ["--stack-yaml", "stack-including-flags-with-newline.yaml", "config", "set", "snapshot", "ghc-9.10.3"]
+    ["--stack-yaml", "stack-including-flags-with-newline.yaml", "config", "set", "snapshot", "ghc-9.12.5"]
     (expectMessage "already")
 
   -- Check that 'config set' raises an error when the key does not exist in a

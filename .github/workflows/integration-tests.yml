@@ -16,9 +16,9 @@ on:
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-# As of 2026-06-28:
-# * ubuntu-latest comes with Stack 3.11.1 and GHC 9.14.1; and
-# * windows-latest comes with Stack 3.11.1 and GHC 9.14.1.
+# As of 2026-12-22:
+# * ubuntu-latest comes with Stack 3.11.1 and GHC 9.14.2; and
+# * windows-latest comes with Stack 3.11.1 and GHC 9.14.2.
 #
 # However, the following  ubuntu-24.04-arm, macos-15-intel and macos-latest do
 # not come with Haskell tools:
@@ -102,7 +102,7 @@ jobs:
 
         if [[ "${{ matrix.os }}" == "ubuntu-24.04-arm" || "${{ matrix.os }}" == "macos-15-intel" || "${{ matrix.os }}" == "macos-latest" ]]
         then
-          # As at 2026-06-28:
+          # As at 2026-12-22:
           #
           # * ubuntu-24.04-arm, macos-15-intel and macos-latest do not include
           #   Haskell tools.
@@ -128,10 +128,10 @@ jobs:
           # Enter the Nix environment...
           . ~/.nix-profile/etc/profile.d/nix.sh
           # Add a channel named 'nixpkgs' to the list of subscribed channels...
-          nix-channel --add https://nixos.org/channels/nixos-26.05 nixpkgs
+          nix-channel --add https://nixos.org/channels/nixos-26.11 nixpkgs
           # Download the Nix expressions for all subscribed channels...
           #
-          # As at 2026-07-07, nixos-26.05 provides GHC 9.10.3.
+          # As at 2026-12-22, nixos-26.11 provides GHC 9.12.4 and GHC 9.12.5-rc4.
           nix-channel --update
           # The NIX_PATH environment variable sets a list of directories used to
           # look up the location of Nix expressions using paths enclosed in

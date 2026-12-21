@@ -2,5 +2,5 @@
 
 set -euxo pipefail
 
-eval `stack --snapshot lts-24.65 config env`
+eval `stack --snapshot lts-25.1 config env`
 ghc Main.hs

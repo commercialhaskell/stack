@@ -1,5 +1,5 @@
 {- stack script
-   --snapshot lts-24.65
+   --snapshot lts-25.1
    --package nsis
 -}
 {-# LANGUAGE OverloadedStrings #-}

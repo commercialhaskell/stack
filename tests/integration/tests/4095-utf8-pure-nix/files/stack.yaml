@@ -1,10 +1,15 @@
-# As of 2026-07-07, with channel nixos-26.05, avaiable Nix packages
+# As of 2026-12-22, with channel nixos-26.11, avaiable Nix packages
 # haskell.compiler.ghc*, based on:
 #
+# https://search.nixos.org/packages?channel=26.11&query=haskell.compiler.ghc and
+#
+# $ nix-channel --add https://nixos.org/channels/nixos-26.11 nixpkgs
+# $ nix-channel --update
 # $ nix-instantiate --eval -E "with import <nixpkgs> {}; lib.attrNames haskell.compiler"
 #
 # are:
 #
 # 948 (GHC 9.4.8), 967 (GHC 9.6.7), 984 (GHC 9.8.4), 9103 (GHC 9.10.3),
-# 9123 (GHC 9.12.3), 9124 (GHC 9.12.4), 9141 (GHC 9.14.1).
-snapshot: ghc-9.10.3
+# 9123 (GHC 9.12.3), 9124 (GHC 9.12.4), 9125 (but GHC 9.12.5-rc3),
+# 9141 (GHC 9.14.1), 9142 (GHC 9.14.2).
+snapshot: ghc-9.12.4

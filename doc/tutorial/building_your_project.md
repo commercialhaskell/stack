@@ -249,7 +249,7 @@ With that out of the way, let us dig a little bit more into these snapshots. We
 mentioned the LTS snapshots, and you can get information about it at
 [https://www.stackage.org/lts](https://www.stackage.org/lts), including:
 
-* The appropriate value (`lts-24.65`, as is currently the latest LTS)
+* The appropriate value (`lts-25.1`, as is currently the latest LTS)
 * The GHC version used
 * A full list of all packages versions available in this snapshot
 * The ability to perform a Hoogle search on the packages in this snapshot
@@ -276,22 +276,22 @@ versions.
     [homepage](https://www.stackage.org/) lists the most recent Stackage
     snapshot. In most cases, that is the snapshot you should use.
 
-??? question "Can I use a snapshot like `ghc-9.10.3`?"
+??? question "Can I use a snapshot like `ghc-9.12.5`?"
 
-    Snapshot `ghc-9.10.3` specifies GHC 9.10.3 and, consequently, the GHC boot
+    Snapshot `ghc-9.12.5` specifies GHC 9.12.5 and, consequently, the GHC boot
     packages that come with that compiler. However, the snapshot does not
     include the many other package versions that will work with that compiler.
     For a set of those package versions, see the snapshots published by the
     [Stackage](https://www.stackage.org/) project.
 
 Let us try using an older Stackage LTS Haskell snapshot. We will use the LTS
-22.43 snapshot with the command:
+24.73 snapshot with the command:
 
 ~~~text
-stack --snapshot lts-22.43 build
+stack --snapshot lts-24.73 build
 ~~~
 
-Stackage LTS Haskell 22.43 specifies GHC 9.6.6. If that version of GHC is not
+Stackage LTS Haskell 24.73 specifies GHC 9.10.3. If that version of GHC is not
 already available, Stack will try to fetch it and install it before starting the
 rest of the build.
 
