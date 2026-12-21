@@ -1,5 +1,5 @@
 {- stack script
-   --snapshot lts-25.1
+   --snapshot lts-25.1-patched.yaml
    --ghc-options -Wall
 -}
 
@@ -56,6 +56,7 @@ import           Distribution.Simple.PackageDescription
 import           "Cabal" Distribution.System
                    ( Arch, OS (..), Platform (..), buildPlatform )
 import           "Cabal" Distribution.Text ( display )
+import           "Cabal" Distribution.Utils.Path ( makeSymbolicPath )
 import           Distribution.Verbosity ( silent )
 import           System.Console.GetOpt ( ArgDescr (..), OptDescr (..) )
 import           System.Directory ( removeFile )
@@ -77,7 +78,10 @@ main = shakeArgsWith
     -- 'package.yaml'.
     _ <- readProcess "stack" ["build", "--dry-run"] ""
     gStackPackageDescription <-
-      packageDescription <$> readGenericPackageDescription silent "stack.cabal"
+      packageDescription <$> readGenericPackageDescription
+        silent
+        Nothing
+        (makeSymbolicPath "stack.cabal")
 
     let Platform arch _ = buildPlatform
         gArch = arch

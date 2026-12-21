@@ -1,5 +1,5 @@
 {- stack script
-   --snapshot lts-25.1
+   --snapshot lts-25.1-patched.yaml
    --ghc-options -Wall
 -}
 
@@ -61,6 +61,7 @@ import           Distribution.Simple.PackageDescription
 import           "Cabal" Distribution.System
                    ( Arch, OS (..), Platform (..), buildPlatform )
 import           "Cabal" Distribution.Text ( display, simpleParse )
+import           "Cabal" Distribution.Utils.Path ( makeSymbolicPath )
 import           "Cabal" Distribution.Utils.ShortText ( fromShortText )
 import           Distribution.Verbosity ( silent )
 import           System.Console.GetOpt ( ArgDescr (..), OptDescr (..) )
@@ -83,7 +84,10 @@ main = shakeArgsWith
     -- 'package.yaml'.
     _ <- readProcess "stack" ["build", "--dry-run"] ""
     gStackPackageDescription <-
-      packageDescription <$> readGenericPackageDescription silent "stack.cabal"
+      packageDescription <$> readGenericPackageDescription
+        silent
+        Nothing
+        (makeSymbolicPath "stack.cabal")
     gGitRevCount <- length . lines <$> readProcess "git" ["rev-list", "HEAD"] ""
     gGitSha <- trim <$> readProcess "git" ["rev-parse", "HEAD"] ""
     gHomeDir <- getHomeDirectory
