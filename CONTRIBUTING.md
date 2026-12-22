@@ -352,7 +352,7 @@ Stack aims to depend on well-known packages. The specific versions on which it
 depends at any time are specified by `package.yaml` and `stack.yaml`. It does
 not aim to be compatible with more than one version of the `Cabal` package at
 any time. At the time of writing (December 2026) the package versions are
-primarily ones in Stackage snapshot LTS Haskell 25.1 (for GHC 9.12.5),
+primarily ones in Stackage snapshot LTS Haskell 25.2 (for GHC 9.12.5),
 `Cabal-3.16.1.0` and `semaphore-compat-1.0.0`.
 
 A Stack executable makes use of Cabal (the library) through a small 'Setup'

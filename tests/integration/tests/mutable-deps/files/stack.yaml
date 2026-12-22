@@ -1,4 +1,4 @@
-snapshot: lts-25.1
+snapshot: lts-25.2
 
 extra-deps:
 - ./filepath-1.5.4.0

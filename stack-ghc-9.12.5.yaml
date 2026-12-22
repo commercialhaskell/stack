@@ -1,6 +1,6 @@
 # This is an experimental project-level configuration, to see if Stack can be
 # built with GHC 9.12.5.
-snapshot: lts-25.1 # GHC 9.12.5
+snapshot: lts-25.2 # GHC 9.12.5
 
 extra-deps:
 # ghc-9.12.5 specifies semaphore-compat-2.0.1
