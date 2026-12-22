@@ -7,13 +7,13 @@ import           StackTest
 main :: IO ()
 main = do
   stackCheckStderr
-    ["config", "set", "snapshot", "ghc-9.10.2"]
+    ["config", "set", "snapshot", "ghc-9.12.4"]
     (expectMessage hasBeenUpdated)
   stackCheckStderr
-    ["config", "set", "snapshot", "ghc-9.10.2"]
+    ["config", "set", "snapshot", "ghc-9.12.4"]
     (expectMessage alreadyContained)
   stackCheckStderr
-    ["--stack-yaml", "stack-alt.yaml", "config", "set", "snapshot", "ghc-9.10.3"]
+    ["--stack-yaml", "stack-alt.yaml", "config", "set", "snapshot", "ghc-9.12.5"]
     (expectMessage alreadyContained)
   stackCheckStderr
     ["config", "set", "system-ghc", "false"]

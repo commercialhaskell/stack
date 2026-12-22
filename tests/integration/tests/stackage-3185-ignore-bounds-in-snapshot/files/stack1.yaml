@@ -1,4 +1,4 @@
-snapshot: ghc-9.10.3
+snapshot: ghc-9.12.5
 
 extra-deps:
 # The Cabal file for async-2.1.1.1 specifies stm >= 2.2

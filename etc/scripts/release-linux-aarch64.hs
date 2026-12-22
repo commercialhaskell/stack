@@ -1,5 +1,5 @@
 {- stack script
-   --snapshot lts-24.65
+   --snapshot lts-25.1-patched.yaml
    --ghc-options -Wall
 -}
 
@@ -7,8 +7,8 @@
 -- interpreter options comment, Stack deduces the required packages from the
 -- module imports, being: Cabal, base, bytestring, directory, extra, process,
 -- shake, tar, zip-archive and zlib. These are either GHC boot packages or in
--- the snapshot. Stackage LTS Haskell 24.65 does not include boot packages
--- directly. As GHC 9.10.3 boot packages Cabal and Cabal-syntax expose modules
+-- the snapshot. Stackage LTS Haskell 25.1 does not include boot packages
+-- directly. As GHC 9.12.5 boot packages Cabal and Cabal-syntax expose modules
 -- with the same names, the language extension PackageImports is required.
 
 -- EXPERIMENTAL
@@ -56,6 +56,7 @@ import           Distribution.Simple.PackageDescription
 import           "Cabal" Distribution.System
                    ( Arch, OS (..), Platform (..), buildPlatform )
 import           "Cabal" Distribution.Text ( display )
+import           "Cabal" Distribution.Utils.Path ( makeSymbolicPath )
 import           Distribution.Verbosity ( silent )
 import           System.Console.GetOpt ( ArgDescr (..), OptDescr (..) )
 import           System.Directory ( removeFile )
@@ -77,7 +78,10 @@ main = shakeArgsWith
     -- 'package.yaml'.
     _ <- readProcess "stack" ["build", "--dry-run"] ""
     gStackPackageDescription <-
-      packageDescription <$> readGenericPackageDescription silent "stack.cabal"
+      packageDescription <$> readGenericPackageDescription
+        silent
+        Nothing
+        (makeSymbolicPath "stack.cabal")
 
     let Platform arch _ = buildPlatform
         gArch = arch

@@ -1,6 +1,6 @@
 name: local-snapshot
 
-snapshot: ghc-9.10.3
+snapshot: ghc-9.12.5
 
 packages:
 - archive: myPackage-0.1.0.0.tar.gz

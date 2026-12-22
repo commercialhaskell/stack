@@ -351,11 +351,9 @@ compatibility with a range of versions of GHC that a library package (such as
 Stack aims to depend on well-known packages. The specific versions on which it
 depends at any time are specified by `package.yaml` and `stack.yaml`. It does
 not aim to be compatible with more than one version of the `Cabal` package at
-any time. At the time of writing (May 2026) the package versions are
-primarily ones in Stackage snapshot LTS Haskell 24.65 (for GHC 9.10.3),
-`Cabal-3.16.1.0`, `pantry-0.11.2`, `persistent-2.18.1.0` and the latest version
-of packages in the `tls` family (which reduce dependencies on unmaintained
-packages).
+any time. At the time of writing (December 2026) the package versions are
+primarily ones in Stackage snapshot LTS Haskell 25.1 (for GHC 9.12.5),
+`Cabal-3.16.1.0` and `semaphore-compat-1.0.0`.
 
 A Stack executable makes use of Cabal (the library) through a small 'Setup'
 executable that it compiles from Haskell source code. The executable compiles
@@ -692,8 +690,8 @@ for each file.
 ### Stan tool - `stan.yml`
 
 [Stan](https://hackage.haskell.org/package/stan) is a Haskell static analysis
-tool. As of `stan-0.1.0.1`, it supports GHC >= 9.6.3 and Stack is built with
-GHC 9.10.3. The tool is configured by the contents of the `.stan.toml` file.
+tool. As of `stan-0.2.1.0`, it supports GHC >= 9.6.3 and Stack is built with
+GHC 9.12.5. The tool is configured by the contents of the `.stan.toml` file.
 
 This workflow will run if:
 

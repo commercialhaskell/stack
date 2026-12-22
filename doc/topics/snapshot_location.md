@@ -32,7 +32,7 @@ There are four ways to specify a snapshot location:
     *   **Stackage LTS Haskell snapshots**, for example:
 
         ~~~yaml
-        snapshot: lts-24.65
+        snapshot: lts-25.1
         ~~~
 
         ??? info "Expansion of `lts-X.Y`"
@@ -52,7 +52,7 @@ There are four ways to specify a snapshot location:
     *   **Stackage Nightly snapshots**, for example:
 
         ~~~yaml
-        snapshot: nightly-2026-08-20
+        snapshot: nightly-2026-12-21
         ~~~
 
         ??? info "Expansion of `nightly-YYYY-MM-DD`"
@@ -86,7 +86,7 @@ There are four ways to specify a snapshot location:
 2.  Via a **compiler version**, for example:
 
     ~~~yaml
-    snapshot: ghc-9.10.3
+    snapshot: ghc-9.12.5
     ~~~
 
     This snapshot specifies only a compiler version and, indirectly, its boot

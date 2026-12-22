@@ -1,6 +1,6 @@
 name: mySnapshot
 
-snapshot: ghc-9.10.3
+snapshot: ghc-9.12.5
 
 packages:
 - acme-missiles-0.3

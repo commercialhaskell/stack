@@ -1,6 +1,6 @@
 name: snapshot-modify-lts
 
-snapshot: lts-24.65
+snapshot: lts-25.1
 
 packages:
 - acme-missiles-0.3

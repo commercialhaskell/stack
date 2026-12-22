@@ -39,13 +39,13 @@ snapshot defines a GHC version, the package version of packages available for
 installation, and various settings like build flags. For example:
 
 ~~~yaml
-snapshot: lts-24.65 # A Stackage LTS Haskell snapshot
+snapshot: lts-25.1 # A Stackage LTS Haskell snapshot
 ~~~
 
 or
 
 ~~~yaml
-snapshot: nightly-2026-08-20 # A Stackage Nightly snapshot
+snapshot: nightly-2026-12-21 # A Stackage Nightly snapshot
 ~~~
 
 For further information about how to specify the location of a snapshot, see the
@@ -210,9 +210,9 @@ the same name.
     boot packages in a build plan may limit what can be specified as an
     extra-dep.
 
-    For example, GHC boot package `ghc-9.10.3` has a dependency on `process`. Its
-    `*.conf` file identifies the dependency as `process-1.6.26.1-10ef`. If
-    package `ghc-9.10.3` is part of a build plan and a different version of
+    For example, GHC boot package `ghc-9.12.5` has a dependency on `process`. Its
+    `*.conf` file identifies the dependency as `process-1.6.30.0-95f4`. If
+    package `ghc-9.12.5` is part of a build plan and a different version of
     `process` is specified as an extra-dep, during a build, Stack will identify
     that the build plan refers to two versions of `process` and warn that the
     build is likely to fail.

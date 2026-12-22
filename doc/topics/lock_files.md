@@ -49,7 +49,7 @@ Relevant to this discussion, Stack's project-level configuration file
 Some of this information can be incomplete. Consider this `stack.yaml` file:
 
 ~~~yaml
-snapshot: lts-24.65
+snapshot: lts-25.1
 extra-deps:
 - acme-missiles-0.3
 ~~~
@@ -66,15 +66,15 @@ extra-deps:
     sha256: 614bc0cca76937507ea0a5ccc17a504c997ce458d7f2f9e43b15a10c8eaeb033
 ~~~
 
-The `lts-24.65` information is also incomplete. While we assume in general that
+The `lts-25.1` information is also incomplete. While we assume in general that
 Haskell LTS snapshots never change, there is nothing that prohibits that from
 happening. Instead, the complete version of that key is:
 
 ~~~yaml
 snapshots:
-- url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/24/43.yaml
-  size: 729011
-  sha256: 3c412a7c13dba6d3d808455a458e0776c58b6cf99b8a7961a2f5e55589d6f1d6
+- url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/25/1.yaml
+  size: 849255
+  sha256: f8fe922ab42fbebf07224b316e25d889b1466787c3087580924103b3fbfd1821
 ~~~
 
 Users do not particularly feel like writing all of that. Therefore, it is common
@@ -131,10 +131,10 @@ packages:
     hackage: acme-missiles-0.3
 snapshots:
 - completed:
-    sha256: 3c412a7c13dba6d3d808455a458e0776c58b6cf99b8a7961a2f5e55589d6f1d6
-    size: 729011
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/24/43.yaml
-  original: lts-24.65
+    sha256: f8fe922ab42fbebf07224b316e25d889b1466787c3087580924103b3fbfd1821
+    size: 849255
+    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/25/1.yaml
+  original: lts-25.1
 ~~~
 
 ## Creation procedure
