@@ -15,5 +15,5 @@ snapshots:
 - completed:
     sha256: f8fe922ab42fbebf07224b316e25d889b1466787c3087580924103b3fbfd1821
     size: 849255
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/25/1.yaml
-  original: lts-25.1
+    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/25/2.yaml
+  original: lts-25.2

@@ -27,7 +27,7 @@ packages:
     hackage: semaphore-compat-1.0.0@sha256:2dff81c2c0ec9bac9f8bae364db497188654d2e1e4330f4a0e2f12310149f3e9,1176
 snapshots:
 - completed:
-    sha256: f8fe922ab42fbebf07224b316e25d889b1466787c3087580924103b3fbfd1821
-    size: 849255
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/25/1.yaml
-  original: lts-25.1
+    sha256: 23ca502764e6221a9ee18f62277b244f0c1aecbe528ed14dd514c4627add249c
+    size: 849491
+    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/25/2.yaml
+  original: lts-25.2

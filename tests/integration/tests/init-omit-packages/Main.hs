@@ -7,8 +7,8 @@ import           System.IO ( readFile )
 
 main :: IO ()
 main = do
-  stackErr ["init", "--snapshot", "lts-25.1"]
-  stack ["init", "--snapshot", "lts-25.1", "--omit-packages"]
+  stackErr ["init", "--snapshot", "lts-25.2"]
+  stack ["init", "--snapshot", "lts-25.2", "--omit-packages"]
   contents <- lines <$> readFile "stack.yaml"
   unless ("#- bad" `elem` contents) $
     error "commented out 'bad' package was expected"

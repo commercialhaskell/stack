@@ -437,7 +437,7 @@ renderStackYaml p ignoredPackages dupPackages =
     , "A snapshot dictates the compiler version and the set of packages"
     , "to be used for project dependencies. For example:"
     , ""
-    , "snapshot: lts-25.1"
+    , "snapshot: lts-25.2"
     , "snapshot: nightly-2026-12-21"
     , "snapshot: ghc-9.12.5"
     , ""

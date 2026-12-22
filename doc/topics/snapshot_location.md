@@ -32,7 +32,7 @@ There are four ways to specify a snapshot location:
     *   **Stackage LTS Haskell snapshots**, for example:
 
         ~~~yaml
-        snapshot: lts-25.1
+        snapshot: lts-25.2
         ~~~
 
         ??? info "Expansion of `lts-X.Y`"

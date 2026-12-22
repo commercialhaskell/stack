@@ -45,17 +45,17 @@ Error: [S-4926]
          tasty, retry, path, pretty, pasty, xattr, alloy, para, pappy and
          alure.
 
-stack --snapshot lts-25.1 list base unix Win32 acme-missiles pantry
+stack --snapshot lts-25.2 list base unix Win32 acme-missiles pantry
 Error: [S-4926]
        * Package does not appear in snapshot (directly or indirectly): acme-missiles.
 
-stack --snapshot lts-25.1 list base unix Win32 pantry
+stack --snapshot lts-25.2 list base unix Win32 pantry
 base-4.21.3.0
 unix-2.8.8.0
 Win32-2.14.2.1
 pantry-0.11.5
 
-stack --snapshot lts-25.1 list
+stack --snapshot lts-25.2 list
 AC-Angle-1.0
 ALUT-2.4.0.3
 ...

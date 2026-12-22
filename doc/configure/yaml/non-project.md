@@ -298,7 +298,7 @@ can be used to override the compiler (and, implicitly, its boot packages) for a
 Stackage snapshot, like this:
 
 ~~~yaml
-snapshot: lts-25.1
+snapshot: lts-25.2
 compiler: ghc-9.12.4
 compiler-check: match-exact
 ~~~
