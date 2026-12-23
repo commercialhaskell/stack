@@ -38,6 +38,10 @@ Other enhancements:
 
 Bug fixes:
 
+* Stack's `build` command also warns if an executable of a project package and
+  an executable of a local extra-dep have the same name. They are installed in
+  the same directory, so one can overwrite the other.
+
 ## v4.1.1
 
 Release notes:
