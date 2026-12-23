@@ -169,6 +169,10 @@ jobs:
         # Skip checks for Linux/AArch64, given checks for Linux/x86-64
         if [[ "${{ matrix.os }}" != "ubuntu-24.04-arm" ]]
         then
+          # As a temporary measure, we delete the following database, because
+          # Stack cannot be downgraded to Stack 3.11.1 otherwise:
+          rm -f $(stack path --stack-root)/stack.sqlite3
+
           # Do this in the same step as installing deps to get relevant env var modifications
           stack etc/scripts/release.hs check ${{ matrix.release-args }}
         fi
@@ -182,6 +186,9 @@ jobs:
       shell: bash
       run: |
         git status
+        # As a temporary measure, we delete the following database, because
+        # Stack cannot be downgraded to Stack 3.11.1 otherwise:
+        rm -f $(stack path --stack-root)/stack.sqlite3
         stack etc/scripts/release.hs build ${{ matrix.release-args }}
 
     - name: Upload bindist

@@ -30,6 +30,9 @@ jobs:
           ${{ runner.os }}-
     - name: Pedantic build
       run: |
+        # As a temporary measure, we delete the following database, because
+        # Stack cannot be downgraded to Stack 3.11.1 otherwise:
+        rm -f $(stack path --stack-root)/stack.sqlite3
         stack build --pedantic
     - name: disable-git-info build
       run: |
@@ -96,6 +99,10 @@ jobs:
             - /usr/lib
         EOF
         fi
+
+        # As a temporary measure, we delete the following database, because
+        # Stack cannot be downgraded to Stack 3.11.1 otherwise:
+        rm -f $(stack path --stack-root)/stack.sqlite3
 
         stack test ${{ matrix.stack-args }} --haddock --no-haddock-deps --ghc-options="-Werror -O0" --copy-bins --local-bin-path bin
 
