@@ -1,0 +1,7 @@
+snapshot: ghc-9.12.5
+
+packages:
+- myPackageA
+
+extra-deps:
+- myPackageB

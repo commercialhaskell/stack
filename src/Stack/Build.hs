@@ -227,7 +227,7 @@ build msetLocalFiles = do
         then id
         else disableHaddockComps
   warnAboutSplitObjs bopts
-  warnIfExecutablesWithSameNameCouldBeOverwritten locals plan
+  warnIfExecutablesWithSameNameCouldBeOverwritten allLocals plan
 
   when bopts.preFetch $
       preFetch plan
@@ -276,6 +276,8 @@ checkCabalVersion = do
 warnIfExecutablesWithSameNameCouldBeOverwritten ::
      HasTerm env
   => [LocalPackage]
+     -- ^ Project packages and local extra-deps. The executables of both are
+     -- installed in the same directory.
   -> Plan
   -> RIO env ()
 warnIfExecutablesWithSameNameCouldBeOverwritten locals plan = do
@@ -311,11 +313,12 @@ warnIfExecutablesWithSameNameCouldBeOverwritten locals plan = do
          | not (null otherLocals)
          ]
  where
-  -- Cases of several project packages having executables with the same name.
-  -- The Map entries have the following form:
+  -- Cases of several local packages (project packages or local extra-deps)
+  -- having executables with the same name. The Map entries have the following
+  -- form:
   --
   --  executable name: ( package names for executables that are being built
-  --                   , package names for other project packages that have an
+  --                   , package names for other local packages that have an
   --                     executable with the same name
   --                   )
   warnings :: Map StackUnqualCompName ([PackageName],[PackageName])
@@ -324,8 +327,8 @@ warnIfExecutablesWithSameNameCouldBeOverwritten locals plan = do
       (\(pkgsToBuild, localPkgs) ->
         case (pkgsToBuild, NE.toList localPkgs \\ NE.toList pkgsToBuild) of
           (_ :| [], []) ->
-            -- We want to build the executable of single project package
-            -- and there are no other project packages with an executable of
+            -- We want to build the executable of single local package
+            -- and there are no other local packages with an executable of
             -- the same name. Nothing to warn about, ignore.
             Nothing
           (_, otherLocals) ->
@@ -333,7 +336,7 @@ warnIfExecutablesWithSameNameCouldBeOverwritten locals plan = do
             -- 1) We are building two or more executables with the same
             --    name that will end up overwriting each other.
             -- 2) In addition to the executable(s) that we want to build
-            --    there are other project packages with an executable of the
+            --    there are other local packages with an executable of the
             --    same name that might get overwritten.
             -- Both cases warrant a warning.
             Just (NE.toList pkgsToBuild, otherLocals))
@@ -344,7 +347,11 @@ warnIfExecutablesWithSameNameCouldBeOverwritten locals plan = do
       [ (exe, pn)
       | (pn, task) <- Map.toList perPkgTasks
       , TTLocalMutable lp <- [task.taskType]
-      , exe <- (Set.toList . exeComponents . (.components)) lp
+      , exe <- Set.toList $
+          -- Mirrors 'exesToBuild' in Stack.Build.ExecutePackage.
+          if lp.wanted
+            then exeComponents lp.components
+            else buildableExes lp.package
       ]
   -- Multiple component tasks for the same package share the same Task data.
   -- Use one representative task per package to avoid duplicates.
