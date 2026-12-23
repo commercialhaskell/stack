@@ -26,6 +26,7 @@ import           Data.Attoparsec.Text as P
 import           Data.Conduit ( await, leftover, toConsumer, yield )
 import qualified Data.Conduit.List as CL
 import qualified Data.Conduit.Text as CT
+import           Data.List ( tails )
 import qualified Data.Map as Map
 import qualified Data.Set as Set
 import qualified Distribution.Pretty as C
@@ -278,6 +279,11 @@ conduitDumpPackage = (.| CL.catMaybes) $ eachSection $ do
               Right dirs -> pure (concat dirs)
            where
             val = parseM key
+          -- Strip trailing commas from ghc package exposed-modules (looks buggy
+          -- to me...).
+          exposedItems =
+            map (T.dropSuffix ",") $ T.words $ T.unwords exposedModules
+          parseModule = C.simpleParse . T.unpack
       libDirs <- parseQuoted libDirKey
       haddockInterfaces <- parseQuoted "haddock-interfaces"
       haddockHtml <- listToMaybe <$> parseQuoted "haddock-html"
@@ -289,14 +295,18 @@ conduitDumpPackage = (.| CL.catMaybes) $ eachSection $ do
         , libDirs
         , libraries = T.words $ T.unwords libraries
         , hasExposedModules = not (null libraries || null exposedModules)
-        -- Strip trailing commas from ghc package exposed-modules (looks buggy
-        -- to me...). Then try to parse the module names.
-        , exposedModules =
-              Set.fromList
-            $ mapMaybe (C.simpleParse . T.unpack . T.dropSuffix ",")
-            $ T.words
-            $ T.unwords exposedModules
-        , reexportedModules = mempty
+        , exposedModules = Set.fromList $ mapMaybe parseModule exposedItems
+        -- A module that is re-exported is followed by @from@ and then the
+        -- installed package and module that is re-exported, separated by a
+        -- colon.
+        , reexportedModules = Map.fromList
+            [ (exposedName, (origPkgId, origName))
+            | item : "from" : orig : _ <- tails exposedItems
+            , let (origPkg, origModule) = T.break (== ':') orig
+            , Just exposedName <- [parseModule item]
+            , Just origPkgId <- [parseGhcPkgId origPkg]
+            , Just origName <- [parseModule $ T.drop 1 origModule]
+            ]
         , depends
         , haddockInterfaces
         , haddockHtml

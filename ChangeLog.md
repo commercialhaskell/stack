@@ -23,6 +23,9 @@ Behavior changes:
 * On non-Windows operating systems, the Flag `--[no-]semaphore` to Stack's
   `build` command has no effect if `ghc --info` does not report a semaphore
   version. This is a limitation of the `semaphore-compat-2.0.0` package.
+* Stack's `script` command now can deduce the name of the package from the name
+  of the imported module even if another package identifies it re-exports that
+  module under the same name.
 
 Other enhancements:
 

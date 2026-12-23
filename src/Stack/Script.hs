@@ -32,7 +32,6 @@ import           Distribution.Compiler ( CompilerFlavor (..) )
 import           Distribution.ModuleName ( ModuleName )
 import qualified Distribution.PackageDescription as PD
 import qualified Distribution.Types.CondTree as C
-import           Distribution.Types.ModuleReexport ( moduleReexportName )
 import           Distribution.Types.PackageName ( mkPackageName )
 import           Distribution.Types.VersionRange ( withinRange )
 import           Distribution.System ( Platform (..) )
@@ -68,6 +67,7 @@ import           Stack.Types.EnvConfig
                    , appropriateGhcColorFlag
                    )
 import           Stack.Types.EnvSettings ( defaultEnvSettings )
+import           Stack.Types.GhcPkgId ( GhcPkgId )
 import           Stack.Types.GlobalOpts ( GlobalOpts (..) )
 import           Stack.Types.Platform ( HasPlatform (..) )
 import           Stack.Types.Runner ( Runner, globalOptsL )
@@ -393,34 +393,54 @@ mapSnapshotPackageModules = do
   installMap <- toInstallMap sourceMap
   (_installedMap, globalDumpPkgs, snapshotDumpPkgs, _localDumpPkgs) <-
     getInstalled installMap
-  let globals = dumpedPackageModules sourceMap.globalPkgs globalDumpPkgs
+  let installedNames = Map.fromList
+        [ (dp.ghcPkgId, pkgName dp.packageIdent)
+        | dp <- globalDumpPkgs <> snapshotDumpPkgs
+        ]
+      globals =
+        dumpedPackageModules installedNames sourceMap.globalPkgs globalDumpPkgs
       notHidden = Map.filter (not . (.hidden))
       notHiddenDeps = notHidden sourceMap.deps
-      installedDeps = dumpedPackageModules notHiddenDeps snapshotDumpPkgs
+      installedDeps =
+        dumpedPackageModules installedNames notHiddenDeps snapshotDumpPkgs
       dumpPkgs =
         Set.fromList $ map (pkgName . (.packageIdent)) snapshotDumpPkgs
       notInstalledDeps = Map.withoutKeys notHiddenDeps dumpPkgs
   otherDeps <- for notInstalledDeps $ \dep -> do
     gpd <- liftIO dep.depCommon.gpd
-    Set.fromList <$> allExposedModules gpd
+    allExposedModules gpd
   -- source map construction process should guarantee unique package names in
   -- these maps
-  pure $ globals <> installedDeps <> otherDeps
+  pure $ withoutReexportedModules $ globals <> installedDeps <> otherDeps
 
+-- | For each of the given packages that is installed, yields the modules that
+-- it exposes and, for each module, the package from which the module is
+-- re-exported under the same name (if any).
 dumpedPackageModules ::
-     Map PackageName a
+     Map GhcPkgId PackageName
+     -- ^ The names of installed packages.
+  -> Map PackageName a
   -> [DumpPackage]
-  -> Map PackageName (Set ModuleName)
-dumpedPackageModules pkgs dumpPkgs =
+  -> Map PackageName (Map ModuleName [PackageName])
+dumpedPackageModules installedNames pkgs dumpPkgs =
   let pnames = Map.keysSet pkgs `Set.difference` blacklist
+      origins dp mn = case Map.lookup mn dp.reexportedModules of
+        Just (ghcPkgId, origName) | origName == mn ->
+          maybeToList $ Map.lookup ghcPkgId installedNames
+        _ -> []
   in  Map.fromList
-        [ (pn, dp.exposedModules)
+        [ (pn, Map.fromSet (origins dp) dp.exposedModules)
         | dp <- dumpPkgs
         , let PackageIdentifier pn _ = dp.packageIdent
         , pn `Set.member` pnames
         ]
 
-allExposedModules :: PD.GenericPackageDescription -> RIO EnvConfig [ModuleName]
+-- | Yields the modules that the library of the given package exposes and, for
+-- each module, the packages from which the module may be re-exported under the
+-- same name (if any).
+allExposedModules ::
+     PD.GenericPackageDescription
+  -> RIO EnvConfig (Map ModuleName [PackageName])
 allExposedModules gpd = do
   Platform curArch curOs <- view platformL
   curCompiler <- view actualCompilerVersionL
@@ -435,9 +455,20 @@ allExposedModules gpd = do
       checkCond other = Left other
       mlibrary = snd . C.simplifyCondTree checkCond <$> PD.condLibrary gpd
   pure $ case mlibrary of
-    Just lib -> PD.exposedModules lib ++
-                map moduleReexportName (PD.reexportedModules lib)
+    Just lib -> Map.fromList $
+         map (, []) (PD.exposedModules lib)
+      <> map (reexported lib) (PD.reexportedModules lib)
     Nothing  -> mempty
+ where
+  reexported lib (PD.ModuleReexport origPkg origName name) = (name, origins)
+   where
+    origins
+      | origName /= name = []
+      | Just pn <- origPkg = [pn]
+        -- If the Cabal file does not specify the package from which a module is
+        -- re-exported, it is a dependency of the library.
+      | otherwise =
+          map PD.depPkgName $ PD.targetBuildDepends $ PD.libBuildInfo lib
 
 -- | For each of the given packages, yields the modules that the package
 -- exposes, other than a module that the package re-exports under the same name
@@ -449,7 +480,12 @@ withoutReexportedModules ::
      -- the packages from which the module may be re-exported under the same
      -- name (if any).
   -> Map PackageName (Set ModuleName)
-withoutReexportedModules = Map.map Map.keysSet
+withoutReexportedModules pkgs = Map.mapWithKey ownModules pkgs
+ where
+  ownModules pn =
+    Map.keysSet . Map.filterWithKey (\mn -> not . any (exposes pn mn))
+  exposes pn mn origin =
+    origin /= pn && maybe False (Map.member mn) (Map.lookup origin pkgs)
 
 -- | The Stackage project introduced the concept of hidden packages, to deal
 -- with conflicting module names. However, this is a relatively recent addition

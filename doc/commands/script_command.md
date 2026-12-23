@@ -103,6 +103,14 @@ statements in the source file. In that regard, Stack assumes that:
     The installed packages of modules exposed by public sub-libraries will not
     be deduced, because those installed packages are hidden.
 
+!!! note
+
+    A package can re-export a module of another package under the same name. If
+    Stack can deduce the name of that other package from the name of the module,
+    it will not deduce the name of the package that re-exports the module. For
+    example, the `ghc-bignum` package exposes module `GHC.Num.Integer` and the
+    `base` package re-exports it. Stack will deduce `ghc-bignum`.
+
 !!! info
 
     Certain packages are blacklisted because they expose one or more modules
