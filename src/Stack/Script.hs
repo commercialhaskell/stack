@@ -17,6 +17,8 @@ module Stack.Script
   , ScriptExecute (..)
   , ShouldRun (..)
   , scriptCmd
+  -- * Exported for testing
+  , withoutReexportedModules
   ) where
 
 import           Data.ByteString.Builder ( toLazyByteString )
@@ -436,6 +438,18 @@ allExposedModules gpd = do
     Just lib -> PD.exposedModules lib ++
                 map moduleReexportName (PD.reexportedModules lib)
     Nothing  -> mempty
+
+-- | For each of the given packages, yields the modules that the package
+-- exposes, other than a module that the package re-exports under the same name
+-- from another of the given packages. That other package exposes the same
+-- module and is the one to be deduced from the name of the module.
+withoutReexportedModules ::
+     Map PackageName (Map ModuleName [PackageName])
+     -- ^ For each package, the modules that it exposes and, for each module,
+     -- the packages from which the module may be re-exported under the same
+     -- name (if any).
+  -> Map PackageName (Set ModuleName)
+withoutReexportedModules = Map.map Map.keysSet
 
 -- | The Stackage project introduced the concept of hidden packages, to deal
 -- with conflicting module names. However, this is a relatively recent addition

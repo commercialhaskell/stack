@@ -296,6 +296,7 @@ conduitDumpPackage = (.| CL.catMaybes) $ eachSection $ do
             $ mapMaybe (C.simpleParse . T.unpack . T.dropSuffix ",")
             $ T.words
             $ T.unwords exposedModules
+        , reexportedModules = mempty
         , depends
         , haddockInterfaces
         , haddockHtml
