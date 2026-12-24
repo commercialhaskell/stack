@@ -64,7 +64,8 @@ import           RIO.Process
                    , useHandleOpen, waitExitCode, withModifyEnvVars
                    , withProcessWait, withWorkingDir
                    )
-import           Stack.Build.ConstructPlan ( shouldSplitComponents )
+import           Stack.Build.ConstructPlan
+                   ( exesToBuild, shouldSplitComponents )
 import           Stack.Build.Cache
                    ( TestStatus (..), deleteCaches, getTestStatus
                    , markExeInstalled, markExeNotInstalled, readPrecompiledCache
@@ -147,9 +148,7 @@ import           Stack.Types.Installed
                    )
 import           Stack.Types.IsMutable ( IsMutable (..) )
 import           Stack.Types.NamedComponent
-                   ( NamedComponent (..), exeComponents, isCBench, isCTest
-                   , renderComponent
-                   )
+                   ( NamedComponent (..), isCBench, isCTest, renderComponent )
 import           Stack.Types.Package
                    ( LocalPackage (..), Package (..), installedPackageToGhcPkgId
                    , runMemoizedWith, toCabalMungedPackageName
@@ -1637,13 +1636,6 @@ primaryComponentOptions lp =
        )
  where
   package = lp.package
-
--- | Either build all executables or, if the user specifies requested
--- components, just build them.
-exesToBuild :: LocalPackage -> Set StackUnqualCompName
-exesToBuild lp = if lp.wanted
-  then exeComponents lp.components
-  else buildableExes lp.package
 
 -- Test-suite and benchmark build components.
 finalComponentOptions :: LocalPackage -> [String]

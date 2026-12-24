@@ -31,7 +31,7 @@ import qualified Data.Set as Set
 import           Distribution.Version ( mkVersion )
 import           RIO.NonEmpty ( nonEmpty )
 import qualified RIO.NonEmpty as NE
-import           Stack.Build.ConstructPlan ( constructPlan )
+import           Stack.Build.ConstructPlan ( constructPlan, exesToBuild )
 import           Stack.Build.Execute ( executePlan, preFetch, printPlan )
 import           Stack.Build.Installed ( getInstalled, toInstallMap )
 import           Stack.Build.Source ( localDependencies, projectLocalPackages )
@@ -64,7 +64,6 @@ import           Stack.Types.EnvConfig
                    , packageDatabaseExtra, packageDatabaseLocal
                    )
 import           Stack.Types.GlobalOpts ( globalOptsBuildOptsMonoidL )
-import           Stack.Types.NamedComponent ( exeComponents )
 import           Stack.Types.Package
                    ( InstallLocation (..), LocalPackage (..), Package (..)
                    , PackageConfig (..), lpFiles, lpFilesForComponents
@@ -340,18 +339,14 @@ warnIfExecutablesWithSameNameCouldBeOverwritten locals plan = do
             --    same name that might get overwritten.
             -- Both cases warrant a warning.
             Just (NE.toList pkgsToBuild, otherLocals))
-      (Map.intersectionWith (,) exesToBuild localExes)
-  exesToBuild :: Map StackUnqualCompName (NonEmpty PackageName)
-  exesToBuild =
+      (Map.intersectionWith (,) allExesToBuild localExes)
+  allExesToBuild :: Map StackUnqualCompName (NonEmpty PackageName)
+  allExesToBuild =
     collect
       [ (exe, pn)
       | (pn, task) <- Map.toList perPkgTasks
       , TTLocalMutable lp <- [task.taskType]
-      , exe <- Set.toList $
-          -- Mirrors 'exesToBuild' in Stack.Build.ExecutePackage.
-          if lp.wanted
-            then exeComponents lp.components
-            else buildableExes lp.package
+      , exe <- Set.toList $ exesToBuild lp
       ]
   -- Multiple component tasks for the same package share the same Task data.
   -- Use one representative task per package to avoid duplicates.
