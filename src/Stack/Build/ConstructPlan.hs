@@ -14,6 +14,7 @@ Construct a @Plan@ for how to build.
 
 module Stack.Build.ConstructPlan
   ( constructPlan
+  , exesToBuild
   -- * Exported for testing
   , shouldSplitComponents
   ) where
@@ -73,7 +74,8 @@ import           Stack.Types.CompCollection ( collectionMember )
 import           Stack.Types.Compiler ( WhichCompiler (..), getGhcVersion )
 import           Stack.Types.CompilerPaths
                    ( CompilerPaths (..), HasCompiler (..) )
-import           Stack.Types.ComponentUtils ( unqualCompFromText )
+import           Stack.Types.ComponentUtils
+                   ( StackUnqualCompName, unqualCompFromText )
 import           Stack.Types.Config ( Config (..), HasConfig (..), stackRootL )
 import           Stack.Types.ConfigureOpts ( BaseConfigOpts (..) )
 import           Stack.Types.Curator ( Curator (..) )
@@ -953,20 +955,20 @@ expandToComponentKeys name adr = case adr of
       | shouldSplitComponents lp.package ->
           let pkg = lp.package
               libComps = [CLib | hasBuildableMainLibrary pkg]
-              subLibComps =
-                map CSubLib $ Set.toList $ buildableSubLibs pkg
-              flibComps =
-                map CFlib $ Set.toList $ buildableForeignLibs pkg
-              -- Mirrors 'exesToBuild' in Stack.Build.ExecutePackage.
-              exeComps =
-                map CExe $ Set.toList $
-                  if lp.wanted
-                    then exeComponents lp.components
-                    else buildableExes pkg
+              subLibComps = map CSubLib $ Set.toList $ buildableSubLibs pkg
+              flibComps = map CFlib $ Set.toList $ buildableForeignLibs pkg
+              exeComps = map CExe $ Set.toList $ exesToBuild lp
               allComps = libComps ++ subLibComps ++ flibComps ++ exeComps
           in  map (\comp -> (ComponentKey name comp, adr)) allComps
     _ -> [(ComponentKey name CLib, adr)]
   _ -> [(ComponentKey name CLib, adr)]
+
+-- | Either build all executables or, if the user specifies requested
+-- components, just build them.
+exesToBuild :: LocalPackage -> Set StackUnqualCompName
+exesToBuild lp = if lp.wanted
+  then exeComponents lp.components
+  else buildableExes lp.package
 
 -- Update response in the library map. If it is an error, and there's already an
 -- error about cyclic dependencies, prefer the cyclic error.
