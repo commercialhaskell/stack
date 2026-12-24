@@ -1,5 +1,6 @@
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE NoImplicitPrelude   #-}
+{-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE OverloadedStrings   #-}
 
 module Stack.PackageDumpSpec
   ( main
@@ -107,6 +108,7 @@ spec = do
                 , haddockHtml = Just "/opt/ghc/7.8.4/share/doc/ghc/html/libraries/haskell2010-1.1.2.0"
                 , isExposed = False
                 , exposedModules = mempty
+                , reexportedModules = mempty
                 }
 
         it "ghc 7.10" $ do
@@ -149,6 +151,7 @@ spec = do
                 , hasExposedModules = True
                 , isExposed = False
                 , exposedModules = mempty
+                , reexportedModules = mempty
                 }
         it "ghc 7.8.4 (osx)" $ do
             hmatrix:_ <-
@@ -188,6 +191,7 @@ spec = do
                 , hasExposedModules = True
                 , isExposed = True
                 , exposedModules = Set.fromList ["Data.Packed","Data.Packed.Vector","Data.Packed.Matrix","Data.Packed.Foreign","Data.Packed.ST","Data.Packed.Development","Numeric.LinearAlgebra","Numeric.LinearAlgebra.LAPACK","Numeric.LinearAlgebra.Algorithms","Numeric.Container","Numeric.LinearAlgebra.Util","Numeric.LinearAlgebra.Devel","Numeric.LinearAlgebra.Data","Numeric.LinearAlgebra.HMatrix","Numeric.LinearAlgebra.Static"]
+                , reexportedModules = mempty
                 }
         it "ghc HEAD" $ do
           ghcBoot:_ <-
@@ -221,7 +225,32 @@ spec = do
             , hasExposedModules = True
             , isExposed = True
             , exposedModules = Set.fromList ["GHC.Lexeme", "GHC.PackageDb"]
+            , reexportedModules = mempty
             }
+
+        it "re-exported modules" $ do
+            -- If a module is re-exported, ghc-pkg separates the modules with
+            -- commas and follows the module with the installed package and
+            -- module that is re-exported.
+            [foo] <-
+                  runConduit
+                $ yield
+                    "name: foo\n\
+                    \version: 1.0\n\
+                    \id: foo-1.0-abc\n\
+                    \exposed-modules:\n\
+                    \    Foo, Data.Bar from bar-2.0-def:Data.Bar,\n\
+                    \    Foo.Baz from baz-3.0-ghi:Data.Baz, Foo.Qux\n"
+               .| conduitDumpPackage
+               .| CL.consume
+            bar <- parseGhcPkgId "bar-2.0-def"
+            baz <- parseGhcPkgId "baz-3.0-ghi"
+            foo.exposedModules `shouldBe`
+                Set.fromList ["Foo", "Data.Bar", "Foo.Baz", "Foo.Qux"]
+            foo.reexportedModules `shouldBe` Map.fromList
+                [ ("Data.Bar", (bar, "Data.Bar"))
+                , ("Foo.Baz", (baz, "Data.Baz"))
+                ]
 
 
     describe "parseGhcPkgId" $ do

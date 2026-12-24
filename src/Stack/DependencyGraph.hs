@@ -163,6 +163,7 @@ withDotConfig opts inner =
           , libraries = []
           , hasExposedModules = True
           , exposedModules = mempty
+          , reexportedModules = mempty
           , depends = []
           , haddockInterfaces = []
           , haddockHtml = Nothing

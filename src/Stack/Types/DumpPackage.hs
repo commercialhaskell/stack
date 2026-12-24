@@ -38,6 +38,11 @@ data DumpPackage = DumpPackage
     -- ^ The @hs-libraries@ field.
   , hasExposedModules :: !Bool
   , exposedModules :: !(Set ModuleName)
+    -- ^ The modules in the @exposed-modules@ field, including those that are
+    -- re-exported.
+  , reexportedModules :: !(Map ModuleName (GhcPkgId, ModuleName))
+    -- ^ The modules in the @exposed-modules@ field that are re-exported and,
+    -- for each, the installed package and the module that is re-exported.
   , depends :: ![GhcPkgId]
     -- ^ The @depends@ field (packages on which this package depends).
   , haddockInterfaces :: ![FilePath]
